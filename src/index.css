@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-tide-orange: #FF9D42;
+  --color-tide-yellow: #FFD25A;
+  --color-tide-blue-light: #4AC7FF;
+  --color-tide-blue-dark: #2A9DFF;
+  --animate-pulse-subtle: pulse-subtle 3s ease-in-out infinite;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(0.98); }
+}
+
+@layer base {
+  body {
+    @apply bg-tide-blue-light text-slate-900 overflow-hidden;
+    font-family: var(--font-sans);
+  }
+}
+
+.sea-gradient {
+  background: linear-gradient(to bottom, #FF9D42 0%, #FFD25A 30%, #4AC7FF 60%, #2A9DFF 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.sea-gradient::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+.drifting {
+  animation: drift var(--drift-duration, 6s) ease-in-out infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(var(--base-rotation, 0deg)); }
+  25% { transform: translate(10px, -15px) rotate(calc(var(--base-rotation, 0deg) + 2deg)); }
+  50% { transform: translate(-5px, -25px) rotate(calc(var(--base-rotation, 0deg) - 1deg)); }
+  75% { transform: translate(-15px, -10px) rotate(calc(var(--base-rotation, 0deg) + 1deg)); }
+}
+
+.wave-bg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.05' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: bottom;
+  pointer-events: none;
+}
+
+.snap-container {
+  scroll-snap-type: y mandatory;
+}
+
+.snap-section {
+  height: 100vh;
+  scroll-snap-align: start;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.bottle-container {
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+  transition: transform 0.3s ease;
+}
+
+.bottle-container:hover {
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.15));
+}
+
+.bottle-body {
+  fill: rgba(200, 240, 255, 0.5);
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 2.5;
+  backdrop-filter: blur(6px);
+}
+
+.bottle-cork {
+  fill: #D97706;
+}
+
+.bottle-scroll {
+  fill: #FFFBEB;
+  stroke: #FEF3C7;
+  stroke-width: 1;
+}
+
+.message-bubble {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.message-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 20px;
+  border-width: 8px 8px 0;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.85) transparent transparent;
+}
+
+.bottle-glow {
+  fill: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
+  opacity: 0.4;
+}
